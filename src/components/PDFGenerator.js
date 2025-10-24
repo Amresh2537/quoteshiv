@@ -16,9 +16,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'flex-start',
-    marginBottom: 12,
+    marginBottom: 8,
     borderBottom: '1pt solid #2c3e50',
-    paddingBottom: 8,
+    paddingBottom: 6,
   },
   logoSection: {
     width: '25%',
@@ -32,7 +32,7 @@ const styles = StyleSheet.create({
     textAlign: 'right',
   },
   companyName: {
-    fontSize: 14,
+    fontSize: 12,
     fontWeight: 'bold',
     color: '#2c3e50',
     marginBottom: 2,
@@ -52,13 +52,13 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: '#2c3e50',
     textAlign: 'center',
-    marginVertical: 8,
+    marginVertical: 6,
     textTransform: 'uppercase',
   },
   quotationInfo: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginVertical: 8,
+    marginVertical: 6,
     fontSize: 7,
   },
   customerDetails: {
@@ -77,7 +77,7 @@ const styles = StyleSheet.create({
   },
   table: {
     width: '100%',
-    marginVertical: 8,
+    marginVertical: 6,
     border: '0.5pt solid #ddd',
   },
   tableHeader: {
@@ -106,17 +106,17 @@ const styles = StyleSheet.create({
   col4: { width: '16%', textAlign: 'right' },
   col5: { width: '20%', textAlign: 'right' },
   notesSection: {
-    marginVertical: 8,
+    marginVertical: 6,
   },
   highlight: {
     backgroundColor: '#fff3cd',
     padding: '5pt',
     borderLeft: '3pt solid #ffc107',
-    marginVertical: 5,
+    marginVertical: 4,
     fontSize: 7,
   },
   termsSection: {
-    marginVertical: 8,
+    marginVertical: 6,
   },
   termItem: {
     marginVertical: 2,
@@ -124,11 +124,11 @@ const styles = StyleSheet.create({
   },
   totalSection: {
     textAlign: 'right',
-    marginVertical: 8,
+    marginVertical: 6,
   },
   amountInWords: {
     fontStyle: 'italic',
-    marginVertical: 5,
+    marginVertical: 4,
     padding: '5pt',
     backgroundColor: '#f8f9fa',
     border: '0.5pt solid #e9ecef',
@@ -137,7 +137,7 @@ const styles = StyleSheet.create({
   signatureSection: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginTop: 15,
+    marginTop: 12,
   },
   signatureBox: {
     width: '45%',
@@ -145,11 +145,11 @@ const styles = StyleSheet.create({
   },
   signatureLine: {
     borderTop: '0.5pt solid #333',
-    marginVertical: '15pt 3pt',
+    marginVertical: '12pt 3pt',
   },
   footer: {
-    marginTop: 12,
-    paddingTop: 5,
+    marginTop: 10,
+    paddingTop: 4,
     borderTop: '0.5pt solid #ddd',
     textAlign: 'center',
     fontSize: 6,
@@ -168,6 +168,9 @@ const QuotationDocument = ({ quotationData, logoUrl }) => {
   return (
     <Document>
       <Page size="A4" style={styles.page}>
+        {/* QUOTATION HEADING AT THE VERY TOP */}
+        <Text style={styles.quotationTitle}>QUOTATION</Text>
+
         {/* Header with Logo - More Compact */}
         <View style={styles.header}>
           <View style={styles.logoSection}>
@@ -177,23 +180,30 @@ const QuotationDocument = ({ quotationData, logoUrl }) => {
                 style={styles.logo}
               />
             ) : (
-              <Text style={styles.companyName}>SHIV INDUSTRIES</Text>
+              <View>
+                <Text style={styles.companyName}>SHIV INDUSTRIES</Text>
+                <Text style={styles.companyAddress}>
+                  Plot No. 177, Sanjay Colony{"\n"}
+                  23/7 Mathura Road{"\n"}
+                  Opp. JCB India Ltd.{"\n"}
+                  Ballabgarh Haryana 121004
+                </Text>
+              </View>
             )}
           </View>
           <View style={styles.companyInfo}>
-            {!logoUrl && <Text style={styles.companyName}>SHIV INDUSTRIES</Text>}
+            {/* Always show company name in header */}
+            <Text style={styles.companyName}>SHIV INDUSTRIES</Text>
             <Text style={styles.companyAddress}>
               Plot No. 177, Sanjay Colony, 23/7 Mathura Road{"\n"}
               Opp. JCB India Ltd., Ballabgarh Haryana 121004
             </Text>
             <Text style={styles.contactInfo}>
-              📞 91-9311742040 | ✉️ sales@shivkalpa.in | 🌐 https://www.shivkalpa.in/
+              Phone: 91-9311742040 | Email: sales@shivkalpa.in{"\n"}
+              Website: https://www.shivkalpa.in/
             </Text>
           </View>
         </View>
-
-        {/* Quotation Title */}
-        <Text style={styles.quotationTitle}>QUOTATION</Text>
 
         {/* Customer and Quotation Details - More Compact */}
         <View style={styles.quotationInfo}>
