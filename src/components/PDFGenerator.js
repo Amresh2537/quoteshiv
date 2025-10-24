@@ -157,6 +157,14 @@ const styles = StyleSheet.create({
   },
 });
 
+// Helper function to format currency without ₹ symbol
+const formatCurrency = (amount) => {
+  return parseFloat(amount).toLocaleString('en-IN', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+};
+
 // Quotation Document Component
 const QuotationDocument = ({ quotationData, logoUrl }) => {
   const getValidUntilDate = (quoteDate) => {
@@ -237,8 +245,8 @@ const QuotationDocument = ({ quotationData, logoUrl }) => {
             <Text style={[styles.tableCell, styles.col1]}>#</Text>
             <Text style={[styles.tableCell, styles.col2]}>ITEM DESCRIPTION</Text>
             <Text style={[styles.tableCell, styles.col3]}>QTY</Text>
-            <Text style={[styles.tableCell, styles.col4]}>RATE (₹)</Text>
-            <Text style={[styles.tableCellLast, styles.col5]}>AMOUNT (₹)</Text>
+            <Text style={[styles.tableCell, styles.col4]}>RATE (INR)</Text>
+            <Text style={[styles.tableCellLast, styles.col5]}>AMOUNT (INR)</Text>
           </View>
 
           {/* Table Rows */}
@@ -247,8 +255,8 @@ const QuotationDocument = ({ quotationData, logoUrl }) => {
               <Text style={[styles.tableCell, styles.col1]}>{index + 1}</Text>
               <Text style={[styles.tableCell, styles.col2]}>{item.description}</Text>
               <Text style={[styles.tableCell, styles.col3]}>{item.quantity}</Text>
-              <Text style={[styles.tableCell, styles.col4]}>₹{parseFloat(item.rate).toLocaleString('en-IN')}</Text>
-              <Text style={[styles.tableCellLast, styles.col5]}>₹{parseFloat(item.amount).toLocaleString('en-IN')}</Text>
+              <Text style={[styles.tableCell, styles.col4]}>{formatCurrency(item.rate)}</Text>
+              <Text style={[styles.tableCellLast, styles.col5]}>{formatCurrency(item.amount)}</Text>
             </View>
           ))}
 
@@ -258,7 +266,7 @@ const QuotationDocument = ({ quotationData, logoUrl }) => {
             <Text style={[styles.tableCell, styles.col2]}></Text>
             <Text style={[styles.tableCell, styles.col3]}></Text>
             <Text style={[styles.tableCell, styles.col4, {fontWeight: 'bold'}]}>Sub Total:</Text>
-            <Text style={[styles.tableCellLast, styles.col5, {fontWeight: 'bold'}]}>₹{parseFloat(quotationData.subtotal).toLocaleString('en-IN')}</Text>
+            <Text style={[styles.tableCellLast, styles.col5, {fontWeight: 'bold'}]}>{formatCurrency(quotationData.subtotal)}</Text>
           </View>
 
           {parseFloat(quotationData.gstAmount) > 0 && (
@@ -267,7 +275,7 @@ const QuotationDocument = ({ quotationData, logoUrl }) => {
               <Text style={[styles.tableCell, styles.col2]}></Text>
               <Text style={[styles.tableCell, styles.col3]}></Text>
               <Text style={[styles.tableCell, styles.col4]}>GST (18%):</Text>
-              <Text style={[styles.tableCellLast, styles.col5]}>₹{parseFloat(quotationData.gstAmount).toLocaleString('en-IN')}</Text>
+              <Text style={[styles.tableCellLast, styles.col5]}>{formatCurrency(quotationData.gstAmount)}</Text>
             </View>
           )}
 
@@ -276,14 +284,14 @@ const QuotationDocument = ({ quotationData, logoUrl }) => {
             <Text style={[styles.tableCell, styles.col2]}></Text>
             <Text style={[styles.tableCell, styles.col3]}></Text>
             <Text style={[styles.tableCell, styles.col4, {fontWeight: 'bold', fontSize: 8}]}>TOTAL:</Text>
-            <Text style={[styles.tableCellLast, styles.col5, {fontWeight: 'bold', fontSize: 8}]}>₹{parseFloat(quotationData.totalAmount).toLocaleString('en-IN')}</Text>
+            <Text style={[styles.tableCellLast, styles.col5, {fontWeight: 'bold', fontSize: 8}]}>{formatCurrency(quotationData.totalAmount)}</Text>
           </View>
         </View>
 
         {/* Amount in Words */}
         <View style={styles.amountInWords}>
           <Text style={{fontWeight: 'bold'}}>Total Amount in Words: </Text>
-          <Text>{quotationData.amountInWords}</Text>
+          <Text>Indian Rupees {quotationData.amountInWords}</Text>
         </View>
 
         {/* Important Notes */}
